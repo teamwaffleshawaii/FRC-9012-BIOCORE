@@ -45,8 +45,13 @@ public final class Constants {
     public static final double kMaxAngularVelocity = 2 * Math.PI; // radians per second (2*PI = one full spin per second)
 
     // Chassis configuration
-    // Measured from the center of one wheel to the center of the other. 22.5 in on our 2026
-    // robot. CHECK again if the new frame is a different size.
+    // TODO (2027): UPDATE WHEN THE NEW FRAME SIZE IS DECIDED!
+    // These 22.5 in values are from our 2026 robot (a 22.5 in square, wheel center to wheel
+    // center). This year's drivetrain may be a different size, and if these numbers are wrong
+    // the robot will turn and track its position incorrectly.
+    // How to measure: center of the left wheel to center of the right wheel = kTrackWidth;
+    // center of the front wheel to center of the back wheel = kWheelBase. Measure in inches.
+    // If the frame is not square, these two numbers will be different.
     public static final double kTrackWidth = Units.inchesToMeters(22.5);
     // Distance between centers of right and left wheels on robot
     public static final double kWheelBase = Units.inchesToMeters(22.5);
