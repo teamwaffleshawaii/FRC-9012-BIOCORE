@@ -21,69 +21,109 @@ import org.wpilib.math.util.Units;
  * It is advised to statically import this class (or one of its inner classes)
  * wherever the
  * constants are needed, to reduce verbosity.
+ *
+ * <p>
+ * STUDENT NOTE: If a number describes OUR robot (a CAN ID, a gear ratio, a size, a speed
+ * limit), it belongs here. Then you only change it in one place.
+ * <ul>
+ * <li>"public static final" means: anyone can read it, it belongs to the class (not an object),
+ * and it can never change while the robot runs.
+ * <li>The "k" at the start of each name (kTrackWidth) is a habit that means "constant".
+ * <li>WPILib uses METERS, SECONDS, and RADIANS. Use Units.inchesToMeters() to convert inches.
+ * <li>Values marked "CHECK" below must be measured or set for our robot before driving.
+ * </ul>
  */
 public final class Constants {
+  // Constants for the whole drivetrain (all four swerve modules together).
   public static final class DriveConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
+    // STUDENT NOTE: Lower these to make the robot slower and safer while learning to drive.
     public static final double kMaxVelocityMetersPerSecond = 4.8;
-    public static final double kMaxAngularVelocity = 2 * Math.PI; // radians per second
+    public static final double kMaxAngularVelocity = 2 * Math.PI; // radians per second (2*PI = one full spin per second)
 
     // Chassis configuration
+    // CHECK: measure these on our robot, from the center of one wheel to the center of the other.
     public static final double kTrackWidth = Units.inchesToMeters(26.5);
     // Distance between centers of right and left wheels on robot
     public static final double kWheelBase = Units.inchesToMeters(26.5);
     // Distance between front and back wheels on robot
+
+    // Kinematics turns "how should the whole robot move" into "what should each wheel do".
+    // It needs to know where each module is, measured from the center of the robot.
+    // +X is toward the front of the robot and +Y is toward the left side.
+    // The order here (front left, front right, rear left, rear right) must match the
+    // order used everywhere else in DriveSubsystem.
     public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
-        new Translation2d(kWheelBase / 2, kTrackWidth / 2),
-        new Translation2d(kWheelBase / 2, -kTrackWidth / 2),
-        new Translation2d(-kWheelBase / 2, kTrackWidth / 2),
-        new Translation2d(-kWheelBase / 2, -kTrackWidth / 2));
+        new Translation2d(kWheelBase / 2, kTrackWidth / 2), // front left
+        new Translation2d(kWheelBase / 2, -kTrackWidth / 2), // front right
+        new Translation2d(-kWheelBase / 2, kTrackWidth / 2), // rear left
+        new Translation2d(-kWheelBase / 2, -kTrackWidth / 2)); // rear right
 
     // Angular offsets of the modules relative to the chassis in radians
+    // Each MAXSwerve module's encoder is zeroed in REV Hardware Client with the module
+    // turned a certain way. These offsets account for how each module is rotated when
+    // it is mounted on the frame. (PI radians = 180 degrees, PI/2 = 90 degrees.)
+    // CHECK: these match REV's recommended mounting. Only change them if we mount modules differently.
     public static final double kFrontLeftChassisAngularOffset = -Math.PI / 2;
     public static final double kFrontRightChassisAngularOffset = 0;
     public static final double kBackLeftChassisAngularOffset = Math.PI;
     public static final double kBackRightChassisAngularOffset = Math.PI / 2;
 
     // SPARK MAX CAN bus ports
+    // SystemCore has more than one CAN bus. CAN_S0 is the first one. If we wire some
+    // motor controllers to a different CAN port, change it here.
     public static final CANPort kFrontLeftBusId = CANPort.CAN_S0;
     public static final CANPort kRearLeftBusId = CANPort.CAN_S0;
     public static final CANPort kFrontRightBusId = CANPort.CAN_S0;
     public static final CANPort kRearRightBusId = CANPort.CAN_S0;
 
     // SPARK MAX CAN IDs
+    // CHECK: every motor controller has an ID number, set in REV Hardware Client.
+    // These numbers MUST match what is set on each SPARK MAX, and no two devices on
+    // the same CAN bus can share an ID.
+    // Driving motors (NEO) make the wheels roll:
     public static final int kFrontLeftDrivingCanId = 11;
     public static final int kRearLeftDrivingCanId = 13;
     public static final int kFrontRightDrivingCanId = 15;
     public static final int kRearRightDrivingCanId = 17;
 
+    // Turning motors (NEO 550) point the wheels in a direction:
     public static final int kFrontLeftTurningCanId = 10;
     public static final int kRearLeftTurningCanId = 12;
     public static final int kFrontRightTurningCanId = 14;
     public static final int kRearRightTurningCanId = 16;
 
+    // Set to true if the gyro reports turning the wrong way (turning left reads as right).
     public static final boolean kGyroReversed = false;
   }
 
+  // Constants for ONE swerve module (gears, wheel size, encoder math).
   public static final class ModuleConstants {
     // The MAXSwerve module can be configured with one of three pinion gears: 12T,
     // 13T, or 14T. This changes the drive speed of the module (a pinion gear with
     // more teeth will result in a robot that drives faster).
+    // CHECK: ask the build team which pinion is installed in our modules.
     public static final int kDrivingMotorPinionTeeth = 14;
 
     // Calculations required for driving motor conversion factors and feed forward
+    // "Free speed" is how fast the motor spins with nothing attached. RPM / 60 = rotations per second.
     public static final double kDrivingMotorFreeSpeedRps = NeoMotorConstants.kFreeSpeedRpm / 60;
-    public static final double kWheelDiameterMeters = 0.0762;
+    public static final double kWheelDiameterMeters = 0.0762; // 3 inch wheels
+    // Distance the robot moves for one full turn of the wheel (circumference = diameter * PI).
     public static final double kWheelCircumferenceMeters = kWheelDiameterMeters * Math.PI;
     // 45 teeth on the wheel's bevel gear, 22 teeth on the first-stage spur gear, 15
     // teeth on the bevel pinion
+    // The gear reduction: how many times the motor turns for ONE turn of the wheel.
     public static final double kDrivingMotorReduction = (45.0 * 22) / (kDrivingMotorPinionTeeth * 15);
+    // Top wheel speed in meters per second if the motor ran at free speed.
     public static final double kDriveWheelFreeSpeedRps = (kDrivingMotorFreeSpeedRps * kWheelCircumferenceMeters)
         / kDrivingMotorReduction;
 
     // SPARK encoders report native units (rotations and RPM), so these factors
     // convert them to mechanism units.
+    // Multiply an encoder reading by one of these to get meters, meters/second, or radians.
+    // Divide by them to go the other way (from meters to motor rotations).
     public static final double kDrivingEncoderPositionFactor =
         kWheelCircumferenceMeters / kDrivingMotorReduction; // meters per rotation
     public static final double kDrivingEncoderVelocityFactor =
@@ -91,17 +131,25 @@ public final class Constants {
     public static final double kTurningEncoderPositionFactor = 2 * Math.PI; // radians per rotation
   }
 
+  // OI = "Operator Interface": settings for the drive team's controllers.
   public static final class OIConstants {
+    // Which USB slot the driver's controller is in, in the Driver Station.
     public static final int kDriverControllerPort = 0;
+    // Stick movements smaller than this (5%) are ignored, so the robot doesn't drift.
     public static final double kDriveDeadband = 0.05;
   }
 
+  // Speed limits and tuning for autonomous driving.
+  // Not used yet: the 2027 template's autonomous just stops the robot. Kept here for when
+  // we write our own autonomous routines.
   public static final class AutoConstants {
     public static final double kMaxVelocityMetersPerSecond = 3;
     public static final double kMaxAccelerationMetersPerSecondSquared = 3;
     public static final double kMaxAngularVelocityRadiansPerSecond = Math.PI;
     public static final double kMaxAngularAccelerationRadiansPerSecondSquared = Math.PI;
 
+    // "P" gains for following a path: how hard to correct when the robot is off course
+    // in X (forward), Y (sideways), and Theta (rotation).
     public static final double kPXController = 1;
     public static final double kPYController = 1;
     public static final double kPThetaController = 1;
@@ -111,6 +159,7 @@ public final class Constants {
         kMaxAngularVelocityRadiansPerSecond, kMaxAngularAccelerationRadiansPerSecondSquared);
   }
 
+  // Facts about the REV NEO motor, from its datasheet.
   public static final class NeoMotorConstants {
     public static final double kFreeSpeedRpm = 5676;
   }
