@@ -1,3 +1,37 @@
+# FRC 9012 BIOCORE Robot Code
+
+Robot code for FRC Team 9012, built on the
+[REV MAXSwerve Java Template](https://github.com/REVrobotics/MAXSwerve-Java-Template).
+
+## Branches
+
+| Branch | What it is |
+| --- | --- |
+| `main` | 2027 season code (WPILib 2027, SystemCore, Java 25). Always deployable. |
+| `season-2026-roborio` | The 2026 version of the template, for practice on a roboRIO robot. |
+| `your-name/feature` | Your work. Open a pull request into `main` when it is ready. |
+
+The 2027 code is built on WPILib and REVLib **alpha** releases. When the
+official 2027 kickoff release comes out, update GradleRIO in `build.gradle`
+and the vendor libraries before competition.
+
+## Getting started
+
+New to the team? Read [CONTRIBUTING.md](CONTRIBUTING.md). It covers
+installing the tools, cloning this repo, and making your first change.
+
+## Robot settings to check before driving
+
+Values that depend on our robot live in `src/main/java/frc/robot/Constants.java`
+and `src/main/java/frc/robot/Configs.java`:
+
+- CAN IDs for each SPARK MAX
+- Module angular offsets (calibrate the absolute encoders in REV Hardware Client first)
+- Track width and wheel base
+- Drive and turning PID gains
+
+---
+
 # MAXSwerve Java Template v2026.0
 
 See [the online changelog](https://github.com/REVrobotics/MAXSwerve-Java-Template/blob/main/CHANGELOG.md) for information about updates to the template that may have been released since you created your project.
