@@ -35,28 +35,31 @@ On Windows Command Prompt use `gradlew build`.
 
 ## 3. Every time you work
 
-1. **Get the latest code:** `git checkout main` then `git pull`
-2. **Make a branch for your change:** `git checkout -b your-name/what-you-are-doing`
-   (for example `kai/intake-subsystem`)
-3. **Edit, build, test.** Run `./gradlew build` before you commit. Never commit code that does not build.
-4. **Commit small steps with clear messages:**
+1. **Get the latest code first:** `git pull`
+2. **Edit, build, test.** Run `./gradlew build` before you commit. Never commit code that does not build.
+3. **Commit small steps with clear messages:**
 
    ```
    git add .
    git commit -m "Add intake subsystem with one motor"
    ```
 
-5. **Push your branch:** `git push -u origin your-name/what-you-are-doing`
-6. **Open a pull request** on GitHub into `main`. A mentor or lead programmer reviews and merges it.
+4. **Pull again, then push to main:**
 
-In VS Code you can do steps 2 to 5 from the Source Control panel (the branch icon on the left).
+   ```
+   git pull
+   git push
+   ```
+
+In VS Code you can do all of this from the Source Control panel (the branch icon on the left): type a message, click **Commit**, then click **Sync Changes**.
 
 ## Rules
 
-- Do not push straight to `main`. Use a branch and a pull request.
-- Pull before you start, and pull again before you open your pull request.
-- Only the person driving the robot deploys, and they deploy from an up-to-date branch.
-- If you get a merge conflict and are unsure, ask before forcing anything. Never use `git push --force` on `main`.
+- Always `git pull` before you start and right before you push, so you have everyone else's changes.
+- Push small, working changes often. Big changes are harder to combine with other people's work.
+- If `git push` is rejected, run `git pull` and try again. If you get a merge conflict and are unsure, ask a mentor. Never use `git push --force`.
+- Tell the team in chat when you push something that changes how the robot drives.
+- Only the person driving the robot deploys, and they deploy right after pulling the latest code.
 
 ## Deploying to the robot
 

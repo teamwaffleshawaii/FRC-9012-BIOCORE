@@ -7,8 +7,7 @@ Robot code for FRC Team 9012 (SystemCore, 2027 season), built on the
 
 | Branch | What it is |
 | --- | --- |
-| `main` | 2027 season code (WPILib 2027, SystemCore, Java 25). Always deployable. |
-| `your-name/feature` | Your work. Open a pull request into `main` when it is ready. |
+| `main` | 2027 season code (WPILib 2027, SystemCore, Java 25). Everyone pulls from and pushes to `main`. |
 
 The 2027 code is built on WPILib and REVLib **alpha** releases. When the
 official 2027 kickoff release comes out, update GradleRIO in `build.gradle`
