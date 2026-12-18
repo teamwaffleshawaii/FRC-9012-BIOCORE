@@ -1,9 +1,9 @@
 package frc.robot;
 
-import com.revrobotics.config.EncoderPreset;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.FeedbackSensor;
+import com.revrobotics.spark.config.AbsoluteEncoderConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import frc.robot.Constants.ModuleConstants;
@@ -60,8 +60,8 @@ public final class Configs {
 
             // The absolute encoder knows which way the wheel points even right after power-on.
             turningConfig.absoluteEncoder
-                    // This applies to REV Through Bore Encoder V2 (use kREV_ThroughBoreEncoder for V1):
-                    .apply(EncoderPreset.kREV_ThroughBoreEncoderV2)
+                    // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                    .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2)
                     // Invert the turning encoder, since the output shaft rotates in the opposite
                     // direction of the steering motor in the MAXSwerve Module.
                     .inverted(true);
