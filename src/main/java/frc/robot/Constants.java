@@ -39,14 +39,17 @@ public final class Constants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
     // STUDENT NOTE: Lower these to make the robot slower and safer while learning to drive.
-    public static final double kMaxVelocityMetersPerSecond = 4.8;
+    // 7.22 m/s is the theoretical top speed of our gearing (NEO Vortex, 16T pinion, 20T spur),
+    // carried over from the 2026 robot. Use about 85% of this for PathPlanner.
+    public static final double kMaxVelocityMetersPerSecond = 7.22;
     public static final double kMaxAngularVelocity = 2 * Math.PI; // radians per second (2*PI = one full spin per second)
 
     // Chassis configuration
-    // CHECK: measure these on our robot, from the center of one wheel to the center of the other.
-    public static final double kTrackWidth = Units.inchesToMeters(26.5);
+    // Measured from the center of one wheel to the center of the other. 22.5 in on our 2026
+    // robot. CHECK again if the new frame is a different size.
+    public static final double kTrackWidth = Units.inchesToMeters(22.5);
     // Distance between centers of right and left wheels on robot
-    public static final double kWheelBase = Units.inchesToMeters(26.5);
+    public static final double kWheelBase = Units.inchesToMeters(22.5);
     // Distance between front and back wheels on robot
 
     // Kinematics turns "how should the whole robot move" into "what should each wheel do".
@@ -81,18 +84,19 @@ public final class Constants {
     // SPARK MAX CAN IDs
     // CHECK: every motor controller has an ID number, set in REV Hardware Client.
     // These numbers MUST match what is set on each SPARK MAX, and no two devices on
-    // the same CAN bus can share an ID.
-    // Driving motors (NEO) make the wheels roll:
-    public static final int kFrontLeftDrivingCanId = 11;
-    public static final int kRearLeftDrivingCanId = 13;
-    public static final int kFrontRightDrivingCanId = 15;
-    public static final int kRearRightDrivingCanId = 17;
+    // the same CAN bus can share an ID. These are the IDs from our 2026 robot
+    // (CAN ID 2 is the Pneumatic Hub, so the drivetrain starts at 3).
+    // Driving motors (NEO Vortex) make the wheels roll:
+    public static final int kFrontLeftDrivingCanId = 3;
+    public static final int kRearLeftDrivingCanId = 7;
+    public static final int kFrontRightDrivingCanId = 5;
+    public static final int kRearRightDrivingCanId = 9;
 
     // Turning motors (NEO 550) point the wheels in a direction:
-    public static final int kFrontLeftTurningCanId = 10;
-    public static final int kRearLeftTurningCanId = 12;
-    public static final int kFrontRightTurningCanId = 14;
-    public static final int kRearRightTurningCanId = 16;
+    public static final int kFrontLeftTurningCanId = 4;
+    public static final int kRearLeftTurningCanId = 8;
+    public static final int kFrontRightTurningCanId = 6;
+    public static final int kRearRightTurningCanId = 10;
 
     // Set to true if the gyro reports turning the wrong way (turning left reads as right).
     public static final boolean kGyroReversed = false;
@@ -103,19 +107,24 @@ public final class Constants {
     // The MAXSwerve module can be configured with one of three pinion gears: 12T,
     // 13T, or 14T. This changes the drive speed of the module (a pinion gear with
     // more teeth will result in a robot that drives faster).
-    // CHECK: ask the build team which pinion is installed in our modules.
-    public static final int kDrivingMotorPinionTeeth = 14;
+    // Our modules use the Gear Ratio Upgrade Kit: a 16T pinion with a 20T spur gear
+    // (the standard kit is 12-14T pinion with a 22T spur gear).
+    public static final int kDrivingMotorPinionTeeth = 16;
+    public static final int kDrivingSpurGearTeeth = 20;
 
     // Calculations required for driving motor conversion factors and feed forward
     // "Free speed" is how fast the motor spins with nothing attached. RPM / 60 = rotations per second.
-    public static final double kDrivingMotorFreeSpeedRps = NeoMotorConstants.kFreeSpeedRpm / 60;
+    // Our driving motors are NEO Vortex, so we use the Vortex free speed.
+    public static final double kDrivingMotorFreeSpeedRps = VortexMotorConstants.kFreeSpeedRpm / 60;
     public static final double kWheelDiameterMeters = 0.0762; // 3 inch wheels
     // Distance the robot moves for one full turn of the wheel (circumference = diameter * PI).
     public static final double kWheelCircumferenceMeters = kWheelDiameterMeters * Math.PI;
-    // 45 teeth on the wheel's bevel gear, 22 teeth on the first-stage spur gear, 15
+    // 45 teeth on the wheel's bevel gear, 20 teeth on the first-stage spur gear, 15
     // teeth on the bevel pinion
     // The gear reduction: how many times the motor turns for ONE turn of the wheel.
-    public static final double kDrivingMotorReduction = (45.0 * 22) / (kDrivingMotorPinionTeeth * 15);
+    // (45 * 20) / (16 * 15) = 3.75 : 1
+    public static final double kDrivingMotorReduction =
+        (45.0 * kDrivingSpurGearTeeth) / (kDrivingMotorPinionTeeth * 15);
     // Top wheel speed in meters per second if the motor ran at free speed.
     public static final double kDriveWheelFreeSpeedRps = (kDrivingMotorFreeSpeedRps * kWheelCircumferenceMeters)
         / kDrivingMotorReduction;
@@ -162,5 +171,10 @@ public final class Constants {
   // Facts about the REV NEO motor, from its datasheet.
   public static final class NeoMotorConstants {
     public static final double kFreeSpeedRpm = 5676;
+  }
+
+  // Facts about the REV NEO Vortex motor (our swerve driving motor), from its datasheet.
+  public static final class VortexMotorConstants {
+    public static final double kFreeSpeedRpm = 6784;
   }
 }

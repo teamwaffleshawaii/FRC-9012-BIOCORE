@@ -23,6 +23,16 @@ Every Java file has `STUDENT NOTE` comments explaining what the code does. A goo
 New to the team? Read [CONTRIBUTING.md](CONTRIBUTING.md). It covers
 installing the tools, cloning this repo, and making your first change.
 
+## Drivetrain hardware (carried over from 2026)
+
+- 4x REV MAXSwerve (3 in wheels), REV Through Bore Encoder V2 for steering
+- Driving: NEO Vortex on SPARK MAX, 16T pinion + 20T spur (3.75:1), 40 A limit
+- Turning: NEO 550 on SPARK MAX, 20 A limit
+- Theoretical top speed: 7.22 m/s
+- Track width and wheel base: 22.5 in
+- CAN IDs: FL drive 3 / turn 4, FR 5 / 6, RL 7 / 8, RR 9 / 10 (Pneumatic Hub is 2)
+- Gyro: SystemCore's built-in IMU
+
 ## Robot settings to check before driving
 
 Values that depend on our robot live in `src/main/java/frc/robot/Constants.java`

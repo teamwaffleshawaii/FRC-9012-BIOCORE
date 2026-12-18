@@ -27,7 +27,7 @@ import frc.robot.Constants.ModuleConstants;
  *
  * <p>Each module has:
  * <ul>
- *   <li>a <b>driving motor</b> (NEO) that spins the wheel to roll the robot, and
+ *   <li>a <b>driving motor</b> (NEO Vortex) that spins the wheel to roll the robot, and
  *   <li>a <b>turning motor</b> (NEO 550) that rotates the wheel to point it in a direction.
  * </ul>
  *

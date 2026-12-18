@@ -31,12 +31,13 @@ public final class Configs {
             double nominalVoltage = 12.0;
             double drivingVelocityFeedForward = nominalVoltage / (ModuleConstants.kDrivingMotorFreeSpeedRps * 60.0);
 
-            // ---------- Driving motor (NEO) ----------
+            // ---------- Driving motor (NEO Vortex) ----------
             drivingConfig
                     // Brake mode: the motor resists turning when stopped, so the robot doesn't coast.
                     .idleMode(IdleMode.kBrake)
-                    // Limit current to 50 amps to protect the motor and the battery.
-                    .smartCurrentLimit(50);
+                    // Limit current to 40 amps (same as our 2026 robot) to protect the motor
+                    // and the battery, and to reduce wheel slip.
+                    .smartCurrentLimit(40);
             drivingConfig.closedLoop
                     // Use the motor's built-in encoder to measure how fast the wheel is spinning.
                     .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
