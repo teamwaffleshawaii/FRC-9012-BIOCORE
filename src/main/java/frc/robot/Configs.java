@@ -1,6 +1,7 @@
 package frc.robot;
 
 import com.revrobotics.config.EncoderPreset;
+import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
@@ -10,15 +11,16 @@ import frc.robot.Constants.ModuleConstants;
 /**
  * STUDENT NOTE: This file holds the settings we send to the SPARK MAX motor controllers.
  *
- * <p>A SPARK MAX is a small computer that controls one motor. Instead of us telling the motor
+ * <p>A SPARK MAX or SPARK Flex is a small computer that controls one motor. Instead of us telling the motor
  * "use 30% power" every loop, we can give the SPARK MAX a goal ("spin at 2000 RPM" or
  * "point at 90 degrees") and it runs its own PID control loop very fast to reach it.
  *
- * <p>Each swerve module has two motors, so there are two configs: one for driving and one for turning.
+ * <p>Each swerve module has two motors, so there are two configs: one for driving (SPARK Flex,
+ * NEO Vortex) and one for turning (SPARK MAX, NEO 550).
  */
 public final class Configs {
     public static final class MAXSwerveModule {
-        public static final SparkMaxConfig drivingConfig = new SparkMaxConfig();
+        public static final SparkFlexConfig drivingConfig = new SparkFlexConfig();
         public static final SparkMaxConfig turningConfig = new SparkMaxConfig();
 
         // A "static" block runs once, the first time this class is used. It fills in the
@@ -31,7 +33,7 @@ public final class Configs {
             double nominalVoltage = 12.0;
             double drivingVelocityFeedForward = nominalVoltage / (ModuleConstants.kDrivingMotorFreeSpeedRps * 60.0);
 
-            // ---------- Driving motor (NEO Vortex) ----------
+            // ---------- Driving motor (NEO Vortex on SPARK Flex) ----------
             drivingConfig
                     // Brake mode: the motor resists turning when stopped, so the robot doesn't coast.
                     .idleMode(IdleMode.kBrake)
@@ -50,7 +52,7 @@ public final class Configs {
                     .outputRange(-1, 1)
                     .feedForward.kV(drivingVelocityFeedForward);
 
-            // ---------- Turning motor (NEO 550) ----------
+            // ---------- Turning motor (NEO 550 on SPARK MAX) ----------
             turningConfig
                     .idleMode(IdleMode.kBrake)
                     // NEO 550s are small motors, so they get a lower current limit (20 amps).

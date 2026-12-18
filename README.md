@@ -26,7 +26,7 @@ installing the tools, cloning this repo, and making your first change.
 ## Drivetrain hardware (carried over from 2026)
 
 - 4x REV MAXSwerve (3 in wheels), REV Through Bore Encoder V2 for steering
-- Driving: NEO Vortex on SPARK MAX, 16T pinion + 20T spur (3.75:1), 40 A limit
+- Driving: NEO Vortex on SPARK Flex, 16T motor pinion + 20T spur (Gear Ratio Upgrade Kit, 3.75:1 overall), 40 A limit
 - Turning: NEO 550 on SPARK MAX, 20 A limit
 - Theoretical top speed: 7.22 m/s
 - Track width and wheel base: 22.5 in

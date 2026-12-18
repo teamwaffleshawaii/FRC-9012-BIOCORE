@@ -10,6 +10,7 @@ import org.wpilib.math.kinematics.SwerveModulePosition;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
 
 import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
@@ -27,8 +28,8 @@ import frc.robot.Constants.ModuleConstants;
  *
  * <p>Each module has:
  * <ul>
- *   <li>a <b>driving motor</b> (NEO Vortex) that spins the wheel to roll the robot, and
- *   <li>a <b>turning motor</b> (NEO 550) that rotates the wheel to point it in a direction.
+ *   <li>a <b>driving motor</b> (NEO Vortex on a SPARK Flex) that spins the wheel to roll the robot, and
+ *   <li>a <b>turning motor</b> (NEO 550 on a SPARK MAX) that rotates the wheel to point it in a direction.
  * </ul>
  *
  * <p>Two important words used below:
@@ -40,7 +41,8 @@ import frc.robot.Constants.ModuleConstants;
  */
 public class MAXSwerveModule {
   // The two motor controllers in this module.
-  private final SparkMax m_drivingSpark;
+  // Driving uses a SPARK Flex (made for the NEO Vortex); turning uses a SPARK MAX.
+  private final SparkFlex m_drivingSpark;
   private final SparkMax m_turningSpark;
 
   // Encoders measure rotation.
@@ -61,8 +63,8 @@ public class MAXSwerveModule {
   /**
    * Constructs a MAXSwerveModule and configures the driving and turning motor,
    * encoder, and PID controller. This configuration is specific to the REV
-   * MAXSwerve Module built with NEOs, SPARKS MAX, and a Through Bore
-   * Encoder.
+   * MAXSwerve Module built with a NEO Vortex on a SPARK Flex for driving, a NEO 550 on a
+   * SPARK MAX for turning, and a Through Bore Encoder.
    *
    * @param busCANId             Which CAN bus the SPARK MAXes are wired to.
    * @param drivingCANId         CAN ID of the driving SPARK MAX.
@@ -71,10 +73,10 @@ public class MAXSwerveModule {
    */
   public MAXSwerveModule(CANPort busCANId, int drivingCANId, int turningCANId, double chassisAngularOffset) {
     // Create the motor controller objects. kBrushless because NEO and NEO 550 are brushless motors.
-    m_drivingSpark = new SparkMax(busCANId, drivingCANId, MotorType.kBrushless);
+    m_drivingSpark = new SparkFlex(busCANId, drivingCANId, MotorType.kBrushless);
     m_turningSpark = new SparkMax(busCANId, turningCANId, MotorType.kBrushless);
 
-    // Get the encoders and PID controllers that belong to each SPARK MAX.
+    // Get the encoders and PID controllers that belong to each motor controller.
     m_drivingEncoder = m_drivingSpark.getEncoder();
     m_turningEncoder = m_turningSpark.getAbsoluteEncoder();
 
